@@ -144,6 +144,14 @@ body
     color: white;
 }
 
+.demo-reel iframe
+{
+    width: 100%;
+    max-width: 1120px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
 .footer 
 {
     background-color: #222222;
@@ -229,9 +237,20 @@ nav ul li a:hover
         padding: 10px;
     }
 
-    .intro-image img 
+    .intro-image img
     {
         max-width: 80%;
+    }
+
+    .header h1
+    {
+        font-size: 36px;
+    }
+
+    .intro-text
+    {
+        margin: 0;
+        font-size: 16px;
     }
 
     .download-button
