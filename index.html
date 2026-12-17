@@ -1,59 +1,101 @@
 <!DOCTYPE html>
-<html lang = "en">
-    <head>
+<!-- ABOUT PAGE (home page). Styles live in css/style.css. -->
+<html lang="en">
+<head>
+    <!-- Basic page setup: text encoding, and "fit the screen width on phones" -->
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joshua Dos Santos | Portfolio</title>
-    <!-- Link to external CSS -->
+    <title>Joshua Dos Santos | Junior Game Programmer</title>
+
+    <!-- Fonts from Google Fonts: Rubik (headings) and Atkinson Hyperlegible (body text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <!-- The shared stylesheet for every page -->
     <link rel="stylesheet" href="css/style.css">
-    </head>
+</head>
 <body>
-    <!--Main Container-->
-    <div class="container">
-<!-- Header Section -->
-    <header class="header">
-        <a href="index.html">
-            <img src="images/ModernLogo1(NO BG).png" alt="Joshua Dos Santos logo - go to About page" style="max-width: 150px; max-height: auto;">
-        </a>
-        <h1>Joshua Dos Santos</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">About</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="demoreel.html">Demo Reel</a></li>
-            </ul>
-        </nav>
+    <!-- Hidden until a keyboard user presses Tab (see .skip-link in the CSS) -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="site-header">
+        <div class="wrap">
+            <!-- Logo + name, links to the About page.
+                 alt="" because the name is already written next to the
+                 logo, so screen readers don't need to hear it twice. -->
+            <a class="brand" href="index.html">
+                <img src="images/ModernLogo1(NO BG).png" alt="">
+                <span class="brand-name">Joshua Dos Santos</span>
+            </a>
+
+            <!-- Main menu. aria-current="page" marks the page you're on. -->
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html" aria-current="page">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="demoreel.html">Demo reel</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
+    <!-- =================== END HEADER =================== -->
 
-    <!-- Introduction -->
-    <section class="intro">
-        <div class="intro-image">
-            <img src="images/MyImage.png" alt="Logo">
-        </div>
-        <div class="intro-text">
-            <h2>About Me</h2>
-            <br>
-            <p>Hello, My name is Joshua Dos Santos.</p>
-            <br>
-            <p>I am a junior Software Developer with a strong foundation in C++ and C# programming. proficient with Unreal Engine, gameplay systems and Untiy. I specialize in player-centric mechanics, AI behaviours, and Core game mechanics.</p>
-            <p>Developing alongside other software and game developers, I've also become proficient with cloud and server based APIs along with Web APIs. Such as Google cloud, Azure DevOps and Github.</p>
-            <br>
-            <p>I graduated from Toronto Film School majoring in Video Game Design and Development with a 4.0 GPA, and lots of project experiences both personal and school. I'm currently looking for work as a Game Developer..</p>
-            
-            <!-- Buttons -->
-            <div style="margin-top: 20px;">
-                <a href="mailto:joshuaddossantos@gmail.com" style="padding: 10px 15px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 5px;">Email Me</a>
-                <a href="https://github.com/Jddossantos" target="_blank" style="padding: 10px 15px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; margin-left: 10px;">GitHub</a>
+    <!-- id="main" is where the "Skip to content" link jumps to -->
+    <main id="main">
+
+        <!-- ===================== HERO ===================== -->
+        <section class="hero">
+            <div class="wrap">
+
+                <!-- Left column: name, role, intro, buttons, skills -->
+                <div>
+                    <h1>Joshua Dos Santos</h1>
+                    <p class="role">Junior game programmer</p>
+                    <p class="intro">I build player-focused gameplay in C++ and C#: movement and cameras, character abilities, enemy AI, and the core systems that tie them together. I graduated from Toronto Film School's Video Game Design and Development program with a 4.0 GPA, and I'm looking for my first role as a game developer.</p>
+
+                    <!-- Buttons. target="_blank" opens GitHub in a new tab;
+                         rel="noopener" is a security setting that should always go with it. -->
+                    <div class="actions">
+                        <a class="btn btn-primary" href="projects.html">See my projects</a>
+                        <a class="btn" href="mailto:joshuaddossantos@gmail.com">Email me</a>
+                        <a class="btn" href="https://github.com/Jddossantos" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+
+                    <!-- Skill chips. aria-label names the list for screen readers. -->
+                    <ul class="skills" aria-label="Tools and languages">
+                        <li>Unreal Engine</li>
+                        <li>Unity</li>
+                        <li>C++</li>
+                        <li>C#</li>
+                        <li>Blueprints</li>
+                        <li>Gameplay Ability System</li>
+                        <li>Git</li>
+                    </ul>
+                </div>
+
+                <!-- Right column: photo (the light bar is added by CSS, see .portrait::after) -->
+                <div class="portrait">
+                    <img src="images/MyImage.png" alt="Joshua Dos Santos, smiling, in a suit and tie">
+                </div>
+
             </div>
+        </section>
+        <!-- =================== END HERO =================== -->
 
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>&copy; 2026 Joshua Dos Santos</p>   <!-- &copy; = the © symbol -->
+            <ul>
+                <li><a href="mailto:joshuaddossantos@gmail.com">Email</a></li>
+                <li><a href="https://github.com/Jddossantos" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
         </div>
-    </section>
-
-    <!-- Footer Section -->
-    <footer class = "footer">
-        <p>&copy; 2025 Joshua Dos Santos. All rights reserved.</p>
     </footer>
-    </div>
+    <!-- =================== END FOOTER =================== -->
 </body>
 </html>

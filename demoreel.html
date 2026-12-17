@@ -1,39 +1,85 @@
 <!DOCTYPE html>
+<!-- DEMO REEL PAGE. Styles live in css/style.css. -->
 <html lang="en">
 <head>
+    <!-- Basic page setup: text encoding, and "fit the screen width on phones" -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joshua Dos Santos | Demo Reel</title>
+    <title>Demo reel | Joshua Dos Santos</title>
+
+    <!-- Fonts from Google Fonts: Rubik (headings) and Atkinson Hyperlegible (body text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <!-- The shared stylesheet for every page -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header class="header">
-        <a href="index.html">
-            <img src="images/ModernLogo1(NO BG).png" alt="Joshua Dos Santos logo - go to About page" style="max-width: 150px; max-height: auto;">
-        </a>
-        <h1>Joshua Dos Santos</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">About</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="demoreel.html">Demo Reel</a></li>
-            </ul>
-        </nav>
+    <!-- Hidden until a keyboard user presses Tab (see .skip-link in the CSS) -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="site-header">
+        <div class="wrap">
+            <!-- Logo + name, links to the About page -->
+            <a class="brand" href="index.html">
+                <img src="images/ModernLogo1(NO BG).png" alt="">
+                <span class="brand-name">Joshua Dos Santos</span>
+            </a>
+
+            <!-- Main menu. aria-current="page" marks the page you're on. -->
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="demoreel.html" aria-current="page">Demo reel</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <main>
-        <section class="demo-reel">
-            <h2>My Demo Reel</h2>
-                <iframe 
-                width="1120" 
-                height="630" 
-                src="https://www.youtube.com/embed/m-5_7xohuIg" 
-                frameborder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowfullscreen></iframe>
+    <!-- =================== END HEADER =================== -->
+
+    <main id="main">
+
+        <!-- Page heading -->
+        <section class="page-intro">
+            <div class="wrap">
+                <h1>Demo reel</h1>
+                <p>Highlights from my Unreal Engine and Unity projects.</p>
+            </div>
         </section>
+
+        <!-- ===================== REEL =====================
+             The YouTube player inside the sticker-style frame.
+             title="..." names the video for screen readers.
+             The frame's size comes from the CSS (.reel-frame iframe), so the
+             player fills the column and keeps a 16:9 shape on any screen. -->
+        <section class="reel">
+            <div class="wrap">
+                <div class="reel-frame">
+                    <iframe
+                        src="https://www.youtube.com/embed/m-5_7xohuIg"
+                        title="Joshua Dos Santos demo reel"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+        <!-- =================== END REEL =================== -->
+
     </main>
-    <footer class="footer">
-        <p>&copy; 2025 Joshua Dos Santos. All rights reserved.</p>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>&copy; 2026 Joshua Dos Santos</p>
+            <ul>
+                <li><a href="mailto:joshuaddossantos@gmail.com">Email</a></li>
+                <li><a href="https://github.com/Jddossantos" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+        </div>
     </footer>
+    <!-- =================== END FOOTER =================== -->
 </body>
 </html>

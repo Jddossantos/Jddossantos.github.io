@@ -1,210 +1,293 @@
 <!DOCTYPE html>
+<!-- PROJECTS PAGE. Styles live in css/style.css; hover-to-play lives in js/script.js. -->
 <html lang="en">
 <head>
+    <!-- Basic page setup: text encoding, and "fit the screen width on phones" -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joshua Dos Santos | Projects</title>
+    <title>Projects | Joshua Dos Santos</title>
+
+    <!-- Fonts from Google Fonts: Rubik (headings) and Atkinson Hyperlegible (body text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <!-- The shared stylesheet for every page -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Hover-to-play for the project clips.
+         "defer" = download now, but only run once the page's HTML is ready,
+         so the script can find the project cards. -->
+    <script src="js/script.js" defer></script>
 </head>
 <body>
-    <header class="header">
-        <a href="index.html">
-            <img src="images/ModernLogo1(NO BG).png" alt="Joshua Dos Santos logo - go to About page" style="max-width: 150px; max-height: auto;">
-        </a>
-        <h1>Joshua Dos Santos</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">About</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="demoreel.html">Demo Reel</a></li>
-            </ul>
-        </nav>
+    <!-- Hidden until a keyboard user presses Tab (see .skip-link in the CSS) -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="site-header">
+        <div class="wrap">
+            <!-- Logo + name, links to the About page -->
+            <a class="brand" href="index.html">
+                <img src="images/ModernLogo1(NO BG).png" alt="">
+                <span class="brand-name">Joshua Dos Santos</span>
+            </a>
+
+            <!-- Main menu. aria-current="page" marks the page you're on. -->
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">About</a></li>
+                    <li><a href="projects.html" aria-current="page">Projects</a></li>
+                    <li><a href="demoreel.html">Demo reel</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
+    <!-- =================== END HEADER =================== -->
 
-    <section class="gallery">
-        <!--<article class="project">
-            <img src="images/Screenshot 2024-12-21 001031.png" alt="Forgotten on the Edge">
-            <h3>Forgotten on the Edge (Personal Project)</h3>
-            <p><strong>Genre: </strong>2D Platformer, Action, Role Playing, Pixel Art</p>
-            <p><strong>Engine: </strong>Unity Engine, C#</p>
-            <br>
+    <main id="main">
+
+        <!-- Page heading -->
+        <section class="page-intro">
+            <div class="wrap">
+                <h1>Projects</h1>
+                <p>Games I've built in Unreal Engine, Unity and Construct 3.</p>
+            </div>
+        </section>
+
+        <!-- =================== PROJECTS ===================
+             Each <article class="project"> is one card. To add a project,
+             copy a whole <article> block and change its content.
+             Cards alternate automatically: every 2nd card puts its clip on the right.
+
+             Inside each clip:
+             - muted + playsinline are required for clips to play without the
+               visitor pressing play, especially on phones.
+             - preload="none" = don't download the clip until it plays.
+             - poster = still image shown until then (%20 = a space in a file name). -->
+        <section class="projects">
+            <div class="wrap">
+
+                <!-- ---------- Project card: Alice in Public Domain ---------- -->
+                <article class="project">
+                    <div class="project-media">
+                        <video muted loop playsinline preload="none"
+                               poster="images/Screenshot%202025-01-23%20183717.png"
+                               aria-label="Gameplay clip from Alice in Public Domain">
+                            <source src="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/AliceInPublicDomain.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-body">
+                        <h2>Alice in Public Domain</h2>
+                        <p class="meta">Team project, third-person action RPG</p>
+                        <ul class="tags" aria-label="Built with">
+                            <li>Unreal Engine</li><li>C++</li><li>Blueprints</li><li>Gameplay Ability System</li>
+                        </ul>
+                        <p class="summary">On this team project I focused on the player: movement, the third-person camera, and abilities built on Unreal's Gameplay Ability System, including Alice's signature shrink ability.</p>
+                        <div class="actions">
+                            <a class="btn btn-primary" href="https://aliceinpublicdomain.itch.io/alice-in-public-domain" target="_blank" rel="noopener">Play on itch.io</a>
+                            <a class="btn" href="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/Release.1.03.zip">Download for Windows (ZIP)</a>
+                        </div>
+                    </div>
+                    <!-- "What I built" panel: full-width row across the bottom of the card -->
+                    <details class="project-details">
+                        <summary>What I built</summary>
+                        <ul>
+                            <li>Built player movement and camera controls, clamping the camera so it couldn't clip through the world.</li>
+                            <li>Designed and built abilities for several playable characters with the Gameplay Ability System, giving each one its own play style.</li>
+                            <li>Helped build pickup abilities on the project's new attribute system.</li>
+                            <li>Helped set up player input with Unreal's Enhanced Input system.</li>
+                            <li>Tracked down a major camera clipping problem: the camera was offset from its spring arm, so I corrected the offset.</li>
+                            <li>Built the timeline that drives Alice's shrink ability, so she changes smoothly between big and small.</li>
+                            <li>Helped design the base player character that every new character inherits from, focusing on controls and game feel.</li>
+                            <li>Fixed bugs in player mechanics and the gameplay loop, including clipping and control issues.</li>
+                        </ul>
+                    </details>
+                </article>
+
+                <!-- ---------- Project card: Traveler in the Stars ---------- -->
+                <article class="project">
+                    <div class="project-media">
+                        <video muted loop playsinline preload="none"
+                               poster="images/Screenshot%202024-12-21%20001431.png"
+                               aria-label="Gameplay clip from Traveler in the Stars">
+                            <source src="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/TravelerInTheStarsEdit.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-body">
+                        <h2>Traveler in the Stars</h2>
+                        <p class="meta">2D pixel-art endless runner for Android</p>
+                        <ul class="tags" aria-label="Built with">
+                            <li>Unity</li><li>C#</li><li>Android</li><li>Touch input</li>
+                        </ul>
+                        <p class="summary">I built the touch controls and shooting, enemy and boss AI, random asteroid spawning, and the game's UI and audio systems.</p>
+                        <div class="actions">
+                            <a class="btn btn-primary" href="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/Beta-Release.zip">Download for Android (ZIP)</a>
+                        </div>
+                    </div>
+                    <details class="project-details">
+                        <summary>What I built</summary>
+                        <ul>
+                            <li>Built touch-screen input: hold a finger on the screen to fly and fire.</li>
+                            <li>Built player movement and shooting, including the player's hitboxes and the spawn points that projectiles fire from.</li>
+                            <li>Designed and built enemy and boss AI that chase the player. A boss appears after a set time in each level, and the cycle restarts once it's defeated.</li>
+                            <li>Wrote an environment script that spawns asteroids at random positions, with a second random roll for each asteroid's speed.</li>
+                            <li>Built a UI manager that shows health, lives, time in the level and score.</li>
+                            <li>Created the main menu and game-over scenes, including a shop for ship skins and volume controls.</li>
+                            <li>Built an audio manager for sound effects and background music.</li>
+                        </ul>
+                    </details>
+                </article>
+
+                <!-- ---------- Project card: Color Wave ---------- -->
+                <article class="project">
+                    <div class="project-media">
+                        <video muted loop playsinline preload="none"
+                               poster="images/Screenshot%202025-01-23%20161713.png"
+                               aria-label="Gameplay clip from Color Wave">
+                            <source src="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/Color.Wave.Showcase.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-body">
+                        <h2>Color Wave</h2>
+                        <p class="meta">Team project, 2D arcade game with endless waves</p>
+                        <ul class="tags" aria-label="Built with">
+                            <li>Unity</li><li>C#</li>
+                        </ul>
+                        <p class="summary">On this team project I built player movement and controls, and helped design the mechanics, collisions and level layouts.</p>
+                        <div class="actions">
+                            <a class="btn btn-primary" href="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/ColorWave.zip">Download for Windows (ZIP)</a>
+                        </div>
+                    </div>
+                    <details class="project-details">
+                        <summary>What I built</summary>
+                        <ul>
+                            <li>Built player movement and helped design the controls.</li>
+                            <li>Helped build the game mechanics, plus the level and player hitboxes and collision.</li>
+                            <li>Worked with the level designers on layouts so each level feels unique.</li>
+                            <li>Helped write the game design document (GDD), where the team settled on the game's look, feel and controls.</li>
+                        </ul>
+                    </details>
+                </article>
+
+                <!-- ---------- Project card: Strugglin Duo ---------- -->
+                <article class="project">
+                    <div class="project-media">
+                        <video muted loop playsinline preload="none"
+                               poster="images/Screenshot%202024-12-21%20001859.png"
+                               aria-label="Gameplay clip from Strugglin Duo">
+                            <source src="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/StrugglinDuo.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-body">
+                        <h2>Strugglin Duo</h2>
+                        <p class="meta">2D two-player arcade battle</p>
+                        <ul class="tags" aria-label="Built with">
+                            <li>Construct 3</li><li>JavaScript</li><li>Local multiplayer</li>
+                        </ul>
+                        <p class="summary">A two-player battle game played on one keyboard. I built both players' movement and hitboxes, the level, the menus, the UI and the audio.</p>
+                        <div class="actions">
+                            <a class="btn btn-primary" href="https://www.construct.net/en/free-online-games/strugglin-duo-59267/8e370226-27d6-4d61-815d-b7598f0dc498" target="_blank" rel="noopener">Play in your browser</a>
+                        </div>
+                    </div>
+                    <details class="project-details">
+                        <summary>What I built</summary>
+                        <ul>
+                            <li>Built movement for both players and helped design the controls, so two people can play on one keyboard.</li>
+                            <li>Built the game mechanics, the level hitboxes, and each player's own hitboxes and collision. Players spawn on opposite sides of the map.</li>
+                            <li>Designed the level layout with Construct 3's tilemap system.</li>
+                            <li>Designed the main menu, end-of-game screens and in-game UI.</li>
+                            <li>Built an audio manager for sound effects and background music.</li>
+                        </ul>
+                    </details>
+                </article>
+
+                <!-- ---------- Project card: FPS Trial Run ---------- -->
+                <article class="project">
+                    <div class="project-media">
+                        <video muted loop playsinline preload="none"
+                               poster="images/Screenshot%202024-12-21%20001318.png"
+                               aria-label="Gameplay clip from FPS Trial Run">
+                            <source src="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/FPSSpeedRunEdit.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-body">
+                        <h2>FPS Trial Run</h2>
+                        <p class="meta">3D first-person shooter</p>
+                        <ul class="tags" aria-label="Built with">
+                            <li>Unreal Engine</li><li>C++</li>
+                        </ul>
+                        <p class="summary">A first-person shooter built mostly in C++. I built the player controls, level layout, enemy AI, coin pickups, and the game's menus and UI.</p>
+                        <div class="actions">
+                            <a class="btn btn-primary" href="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/0.0.1.zip">Download for Windows (ZIP)</a>
+                        </div>
+                    </div>
+                    <details class="project-details">
+                        <summary>What I built</summary>
+                        <ul>
+                            <li>Built player controls and mechanics.</li>
+                            <li>Designed and built the level layout, including weapon and enemy placement.</li>
+                            <li>Built enemy AI that tracks and follows the player and deals damage on contact.</li>
+                            <li>Designed and built a pickup system: walking into a coin's collision box adds points to the score.</li>
+                            <li>Designed and built the main menu, end-of-game screens and in-game UI.</li>
+                            <li>Wrote most of the game in C++.</li>
+                        </ul>
+                    </details>
+                </article>
+
+                <!-- ==============================================================
+                     HIDDEN PROJECTS (kept from the old page, not shown on the site).
+                     These are still in the old layout. To show one, rebuild it as a
+                     card like the ones above, then delete it from this comment.
+
+                <article class="project">
+                    <img src="images/Screenshot 2024-12-21 001031.png" alt="Forgotten on the Edge">
+                    <h3>Forgotten on the Edge (Personal Project)</h3>
+                    <p><strong>Genre: </strong>2D Platformer, Action, Role Playing, Pixel Art</p>
+                    <p><strong>Engine: </strong>Unity Engine, C#</p>
+                    <ul>
+                        <li>Designed and Developed player mechanics (movement, combat, animations). While designing the player I also implmented a rigidbody component and altered it for what I deem fit for the player.</li>
+                        <li>Developed hitboxes and colliders for the player using Unity's built in components and modified it within code so that the hitboxes can feel more consistant.</li>
+                        <li>Created and cleaned functional code for the player mainly.</li>
+                        <li>Created a Tile map for future levels, I also designed the maps hitboxes that doesn't allow the player to fall through the map.</li>
+                    </ul>
+                </article>
+
+                <article class="project">
+                    <img src="images/Screenshot 2024-12-21 001737.png" alt="Physics Tryout">
+                    <h3>Physics Tryouts</h3>
+                    <p><strong>Genre: </strong>3D, Racing simulator, Tank simulator, Physics based, Low Poly</p>
+                    <p><strong>Engine: </strong>Unity Engine, C#</p>
+                    <a href="https://github.com/Blu3Dragon01/Blu3Dragon01.github.io/releases/download/v0.1/PhysicsTryout.v0.0.1.zip">DOWNLOAD (Windows - ZIP)</a>
+                    <ul>
+                        <li>Developed player movement without the use of rigidbody or built in unity physics, all physics related movement was done with code inside their respective scripts.</li>
+                        <li>Developed a drag and velocity system using newtons second law within scripts to either increase velocity over time. the drag system uses the weight of the tank to slow down over time. Most of the calculations were done with code and used very little Unity components.</li>
+                        <li>Tank Turret moves on it's own compared to the rest of the vehicle which was designed in a way for the player to be able to move in one direction but can look in another.</li>
+                        <li>Tank wheels rotate depending on how fast you move and same thing when you move side to side.</li>
+                        <li>While the tank turret is uses more for side to side movement with your mouse, the tank barrel was developed for looking up and down and like that the tank can fire in any direction that player aims at.</li>
+                        <li>Tank missle is also using physics and gravity which was designed in scripts, falling over time based on the weight and the velocity that it was fired from.</li>
+                        <li>Developed and designed the level with the knowledge that it was going to have 3 different layers, the first layer is the race track where the tank can move at normal speeds i.e the drag would just be set to normal. The second layer is the grass layer which significantly slows down the tank if it ended up on the grass i.e the drag would increase to slow the tank down more. the third layer is the speed track layer which reduces the drag of tank to allow it to propel itself forward with a minor speed boost, while reducing drag.</li>
+                        <li>A small UI manager was developed for retcile placement that the tank barrel would try to fire at.</li>
+                    </ul>
+                </article>
+                ============================================================== -->
+
+            </div>
+        </section>
+        <!-- ================= END PROJECTS ================= -->
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>&copy; 2026 Joshua Dos Santos</p>
             <ul>
-                <li>Designed and Developed player mechanics (movement, combat, animations). While designing the player I also implmented a rigidbody component and altered it for what I deem fit for the player.</li>
-                <br>
-                <li>Developed hitboxes and colliders for the player using Unity's built in components and modified it within code so that the hitboxes can feel more consistant.</li>
-                <br>
-                <li>Created and cleaned functional code for the player mainly.</li>
-                <br>
-                <li>Created a Tile map for future levels, I also designed the maps hitboxes that doesn't allow the player to fall through the map.</li>
+                <li><a href="mailto:joshuaddossantos@gmail.com">Email</a></li>
+                <li><a href="https://github.com/Jddossantos" target="_blank" rel="noopener">GitHub</a></li>
             </ul>
-        </article>-->
-
-        <article class="project">
-            <video autoplay loop muted playsinline style="max-width: 50%; border-radius: 10px;">
-                <source src="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/AliceInPublicDomain.mp4" type="video/mp4">
-                <img src="images/Screenshot 2025-01-23 183717.png" alt="video preview">
-                Your browser does not support the video tag.
-            </video>
-            <h3>Alice in Public Domain</h3>
-            <p><strong>Genre: </strong>3D, Third person, Action Role play</p>
-            <p><strong>Engine: </strong>Unreal Engine, C++, Blueprints</p>
-            <a href= "https://aliceinpublicdomain.itch.io/alice-in-public-domain" download title="Alice-in-Public-Domain" target="_blank" rel="noopener noreferrer">
-                <button class="download-button">Link to Itch.io website</button></a>
-            <a href= "https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/Release.1.03.zip" download title="Alice-in-Public-Domain">
-                <button class="download-button">DOWNLOAD (Window - ZIP)</button></a>
-            <br>
-            <ul>
-                <li>Developed player movement and player camera movement. Then clamped the player camera movement to prevent some clipping.</li>
-                <br>
-                <li>Developed and desgined multiple player abilities for different characters allowing for different styles of play. Using the Gameplay Ability System that was created for the project.</li>
-                <br>
-                <li>Helped create the pick up abilities and the ability to use them using the new attribute system that was implmented.</li>
-                <br>
-                <li>Helped develop and design with the creation of the new Enhanced input system.</li>
-                <br>
-                <li>Helped with the player camera clipping issue. this issue mainly started with the camera being offset from the spring arm and because of the built in engine components weren't being utilized properly. so by readjusting the spring arm offset, it fixed major clipping problems with the player.</li>
-                <br>
-                <li>Created a timeline for the Shrink ability that is tied to the main character of the game, this would help with transitions between Alice being big and small.</li>
-                <br>
-                <li>Helped with the major design of the base player that is the parent character for all of the new characters to be introduced with continued devlopment. mainly with control fixes, in game feel and any more clipping issues that may arise as the development contiues.</li>
-                <br>
-                <li>Fixed multiple bugs involving player mechanics/gameplay loop. fixed issues with clipping and player controls that prevent proper use.</li>
-            </ul>
-        </article>
-
-        <article class="project">
-            <video autoplay loop muted playsinline style="max-width: 50%; border-radius: 5px;">
-                <source src="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/TravelerInTheStarsEdit.mp4" type="video/mp4">
-                <img src="images/Screenshot 2024-12-21 001431.png" alt="video preview">
-                Your browser does not support the video tag.
-            </video>
-            <h3>Traveler in the Stars (Mobile Game)</h3>
-            <p><strong>Genre: </strong>2D Endless Runner, Action, Pixel Art, Mobile, Casual</p>
-            <p><strong>Engine: </strong>Unity Engine, C#</p>
-            <a href="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/Beta-Release.zip" download title="Traveler in the Stars">
-                <button class="download-button">DOWNLOAD (Android - ZIP)</button></a>
-            <br>
-            <ul>
-                <li>Developed a player input system for touch screens on phone and inputs in general</li>
-                <br>
-                <li>Developed and designed player movement and firing mechanics to destroy ships and asteroids. I also designed the player hitboxes and spawnpoints for projectile that are fired from the ship when the player hold their finger on the screen.</li>
-                <br>
-                <li>Designed and Developed the enemy and boss AI in the game that spawns in intervals and consistanly tracks the player. the boss only spawns after a certain amount of time in each level and restarts after the first boss dies.</li>
-                <br>
-                <li>Created an enviroment script that spawns asteroids randomly using a random number generator. these asteroids also have another random number generator on top of that to dictate their speed.</li>
-                <br>
-                <li>Developed a UI manager that displays the players current health and lives, this UI also displays the players time in the level and their score.</li>
-                <br>
-                <li>Created different scenes for the game that displays the main menu and game over. Both these scenes also uses the UI that was created to display the player shop which allows the player to change skins, and to lower or increase in game audio.</li>
-                <br>
-                <li>Created a audio manager for the sound effects in the game, and the background music.</li>
-            </ul>
-        </article>
-
-        <article class="project">
-            <video autoplay loop muted playsinline style="max-width: 50%; border-radius: 10px;">
-                <source src="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/Color.Wave.Showcase.mp4" type="video/mp4">
-                <img src="images/Screenshot 2025-01-23 161713.png" alt="video preview">
-                Your browser does not support the video tag.
-            </video>
-            <h3>Color Wave</h3>
-            <p><strong>Genre: </strong>2D, Casual, Endless waves, Arcade</p>
-            <p><strong>Engine: </strong>Unity Engine, C#</p>
-            <a href="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/ColorWave.zip" download="ColorWave">
-                <button class="download-button">DOWNLOAD (Windows - ZIP)</button></a>
-            <br>
-            <ul>
-                <li>Developed player movement and helped design player controls.</li>
-                <br>
-                <li>Helped develop and design game mechanics and level hitboxes along with player hitboxes and collision components.</li>
-                <br>
-                <li>Helped design level layout with other fellow developers that were working on the level to make other levels feel unqiue.</li>
-                <br>
-                <li>Helped Design the GDD for the game, during the process I and other fellow developers finished the desgin of the game. We descided how the game should look and feel with their controls.</li>
-            </ul>
-        </article>
-
-        <!--<article class="project">
-            <img src="images/Screenshot 2024-12-21 001737.png" alt="Physics Tryout">
-            <h3>Physics Tryouts</h3>
-            <p><strong>Genre: </strong>3D, Racing simulator, Tank simulator, Physics based, Low Poly</p>
-            <p><strong>Engine: </strong>Unity Engine, C#</p>
-            <a href="https://github.com/Blu3Dragon01/Blu3Dragon01.github.io/releases/download/v0.1/PhysicsTryout.v0.0.1.zip" download title="Physics Tryout">
-                <button class="download-button">DOWNLOAD (Windows - ZIP)</button></a>
-            <br>
-            <ul>
-                <li>Developed player movement without the use of rigidbody or built in unity physics, all physics related movement was done with code inside their respective scripts.</li>
-                <br>
-                <li>Developed a drag and velocity system using newtons second law within scripts to either increase velocity over time. the drag system uses the weight of the tank to slow down over time. Most of the calculations were done with code and used very little Unity components.</li>
-                <br>
-                <li>Tank Turret moves on it's own compared to the rest of the vehicle which was designed in a way for the player to be able to move in one direction but can look in another.</li>
-                <br>
-                <li>Tank wheels rotate depending on how fast you move and same thing when you move side to side.</li>
-                <br>
-                <li>While the tank turret is uses more for side to side movement with your mouse, the tank barrel was developed for looking up and down and like that the tank can fire in any direction that player aims at.</li>
-                <br>
-                <li>Tank missle is also using physics and gravity which was designed in scripts, falling over time based on the weight and the velocity that it was fired from.</li>
-                <br>
-                <li>Developed and designed the level with the knowledge that it was going to have 3 different layers, the first layer is the race track where the tank can move at normal speeds i.e the drag would just be set to normal. The second layer is the grass layer which significantly slows down the tank if it ended up on the grass i.e the drag would increase to slow the tank down more. the third layer is the speed track layer which reduces the drag of tank to allow it to propel itself forward with a minor speed boost, while reducing drag.</li>
-                <br>
-                <li>A small UI manager was developed for retcile placement that the tank barrel would try to fire at.</li>
-            </ul>
-        </article>-->
-
-        <article class="project">
-            <video autoplay loop muted playsinline style="max-width: 50%; border-radius: 10px;">
-                <source src="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/StrugglinDuo.mp4" type="video/mp4"/>
-                <img src="images/Screenshot 2024-12-21 001859.png" alt="video preview">
-                Your browser does not support the video tag.
-            </video>
-            <h3>Strugglin Duo</h3>
-            <p><strong>Genre: </strong>2D, Casual, PVP, Arcade, Two players</p>
-            <p><strong>Engine: </strong>Construct 3, JaveScript</p>
-            <a href="https://www.construct.net/en/free-online-games/strugglin-duo-59267/8e370226-27d6-4d61-815d-b7598f0dc498"><button class="download-button">LINK TO GAME SITE</button></a>
-            <br>
-            <ul>
-                <li>Developed both player movements and helped design player controls. Both players can be played on the same keyborad.</li>
-                <br>
-                <li>Developed and designed game mechanics and level hitboxes along with player hitboxes and collision components. Both players spawn on oppoisate sides of the map, each player has their own respective hit boxes</li>
-                <br>
-                <li>Designed the level layout using a tilemap system within construct 3.</li>
-                <br>
-                <li>Designed Main menus, end game screens and UIs for the in game.</li>
-                <br>
-                <li>Developed a audio manager for sound effects and in game background music.</li>
-            </ul>
-        </article>
-
-        <article class="project">
-            <video autoplay loop muted playsinline style="max-width: 50%; border-radius: 10px;">
-                <source src="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/FPSSpeedRunEdit.mp4" type="video/mp4">
-                <img src="images/Screenshot 2024-12-21 001318.png" alt="video preview"> 
-                Your browser does not support the video tag.
-            </video>
-            <h3>FPS Trial Run</h3>
-            <p><strong>Genre: </strong>3D, First Person Shooter</p>
-            <p><strong>Engine: </strong>Unreal Engine, C++</p>
-            <a href="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/0.0.1.zip" download title="FPS Trial Run">
-                <button class="download-button">DOWNLOAD (Windows - ZIP)</button></a>
-            <br>
-            <ul>
-                <li>Developed player controls and player mechanics</li>
-                <br>
-                <li>Designed and developed current level layout and weapon/enemy placements.</li>
-                <br>
-                <li>Developed enemy ai to track and follow the player, and only do damage to the player when the enemy gets into contact with them.</li>
-                <br>
-                <li>Designed and developed a pick up system which allows the player within the collision box of a coin adds score points to the UI.</li>
-                <br>
-                <li>Designed and developed the main menus, end game screens and UIs/UXs for the game.</li>
-                <br>
-                <li>Designed and developed the game using C++ majority at the time.</li>
-            </ul>
-        </article>
-    </section>
-
-    <footer class="footer">
-        <p>&copy; 2025 Joshua Dos Santos. All Rights Reserved.</p>
+        </div>
     </footer>
+    <!-- =================== END FOOTER =================== -->
 </body>
 </html>
