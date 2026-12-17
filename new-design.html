@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<!--
+    ==================================================================
+    NEW DESIGN: a test page for the new portfolio look.
+    - Nothing on the live site links here, so visitors won't find it.
+    - The "noindex" tag below asks search engines not to list it.
+    - Everything (HTML, CSS, JavaScript) is in this one file so it's
+      easy to review. If we keep the design, the CSS moves into
+      css/style.css and the layout is copied into the real pages.
+    ==================================================================
+-->
+<html lang="en">
+<head>
+    <!-- Basic page setup: text encoding, and "fit the screen width on phones" -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Ask search engines not to list this test page -->
+    <meta name="robots" content="noindex">
+
+    <title>New design | Joshua Dos Santos</title>
+
+    <!--
+        FONTS from Google Fonts (free):
+        - Rubik: chunky, rounded headings that match the "JD" in the logo
+        - Atkinson Hyperlegible: body text, designed to be very easy to read
+        "preconnect" starts the connection to Google early so the fonts load faster.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==============================================================
+           1. DESIGN TOKENS (CSS variables)
+           All colours and fonts are defined once here, then reused with
+           var(--name). Change a value here and the whole page updates.
+           Every colour is taken from the JD controller logo.
+           ============================================================== */
+        :root {
+            --midnight: #0F1B2D;   /* page background: the navy around "JD" */
+            --panel:    #172840;   /* header and footer: a slightly lighter navy */
+            --silver:   #D9DEE4;   /* project cards and buttons: the controller body */
+            --steel:    #9AA6B6;   /* quieter text and outlines: the grey shading */
+            --lightbar: #45D3E6;   /* accent: the cyan light bar on the controller */
+            --outline:  #0A1322;   /* thick outlines: the logo's dark border */
+
+            /* Font stacks: if a Google Font fails to load, the browser
+               falls back to the device's own system font. */
+            --font-head: 'Rubik', system-ui, sans-serif;
+            --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+        }
+
+        /* ==============================================================
+           2. BASE STYLES
+           Ground rules that apply to the whole page.
+           ============================================================== */
+
+        /* box-sizing: border-box means padding and borders are counted
+           INSIDE an element's width, so sizes behave the way you expect.
+           margin: 0 removes the browser's default spacing. */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+        /* Clicking an in-page link (like "See my projects") scrolls smoothly */
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--midnight);
+            color: #E9EDF2;               /* off-white text, softer than pure white */
+            font-family: var(--font-body);
+            font-size: 1.125rem;          /* 18px: comfortable reading size */
+            line-height: 1.6;             /* space between lines of text */
+        }
+
+        /* Images and videos never grow wider than their container */
+        img, video { display: block; max-width: 100%; }
+
+        /* Links use the surrounding text colour instead of default blue */
+        a { color: inherit; }
+
+        /* Keyboard users see a cyan outline on whatever they've tabbed to.
+           :focus-visible only shows it for keyboard use, not mouse clicks. */
+        :focus-visible { outline: 3px solid var(--lightbar); outline-offset: 3px; }
+
+        /* .wrap = the centred content column used by every section.
+           min(1100px, 100% - 2.5rem) means: 1100px wide on big screens,
+           but on small screens leave 1.25rem of space on each side. */
+        .wrap { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
+
+        /* "Skip to content" link: hidden above the screen until a keyboard
+           user presses Tab, then it slides into view. Lets them jump past
+           the menu straight to the main content. */
+        .skip-link {
+            position: absolute; left: 1rem; top: -3rem; z-index: 20;
+            padding: .5rem 1rem; background: var(--lightbar); color: var(--midnight);
+            font-weight: 700; border-radius: 8px;
+        }
+        .skip-link:focus { top: 1rem; }
+
+        /* ==============================================================
+           3. HEADER (logo, name and menu)
+           ============================================================== */
+
+        /* position: sticky keeps the header pinned to the top while you
+           scroll. z-index: 10 keeps it above the page content. */
+        .site-header {
+            position: sticky; top: 0; z-index: 10;
+            background: var(--panel);
+            border-bottom: 3px solid var(--outline);
+        }
+
+        /* Flexbox puts the logo on the left and the menu on the right */
+        .site-header .wrap {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 1rem; padding-block: .6rem;   /* padding-block = top and bottom */
+        }
+
+        /* The logo + name link (goes to the About page) */
+        .brand {
+            display: flex; align-items: center; gap: .75rem;
+            text-decoration: none; font-family: var(--font-head);
+            font-weight: 700; font-size: 1.15rem; color: #fff;
+        }
+        .brand img { width: 52px; height: auto; }   /* small logo, keeps its shape */
+
+        /* Menu: links in a row, no bullet points */
+        .site-nav ul { display: flex; gap: .25rem; list-style: none; padding: 0; }
+        .site-nav a {
+            display: block; padding: .5rem .85rem; border-radius: 10px;
+            text-decoration: none; font-family: var(--font-head);
+            font-weight: 500; color: var(--silver);
+        }
+
+        /* Hovering a menu link gives it a faint cyan background */
+        .site-nav a:hover { background: rgba(69, 211, 230, .12); }
+
+        /* The page you're on gets a cyan "light bar" underline.
+           aria-current="page" (set in the HTML) also tells screen readers
+           which page is current. inset box-shadow draws a line inside the
+           bottom edge without changing the link's size. */
+        .site-nav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -3px 0 var(--lightbar); }
+
+        /* ==============================================================
+           4. BUTTONS
+           Styled like controller buttons: a solid dark "edge" underneath
+           (box-shadow), and they press down when hovered and clicked.
+           ============================================================== */
+
+        /* Row of buttons; flex-wrap lets them drop to a new line on small screens */
+        .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+
+        .btn {
+            display: inline-block; padding: .7rem 1.2rem;
+            border: 3px solid var(--outline); border-radius: 12px;
+            background: var(--silver); color: var(--midnight);
+            font-family: var(--font-head); font-weight: 700; text-decoration: none;
+            box-shadow: 0 4px 0 var(--outline);           /* the 4px "edge" under the button */
+            transition: transform .12s, box-shadow .12s;  /* animate the press over 0.12s */
+        }
+
+        /* Hover: move down 2px and shrink the edge, so it looks half-pressed */
+        .btn:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--outline); }
+
+        /* Click: move down the full 4px, edge disappears, fully pressed */
+        .btn:active { transform: translateY(4px); box-shadow: none; }
+
+        /* The main button in each group is cyan so it stands out */
+        .btn-primary { background: var(--lightbar); }
+
+        /* ==============================================================
+           5. HERO (the first screen: name, intro, buttons, photo)
+           ============================================================== */
+
+        /* clamp(min, preferred, max): space above and below grows with the
+           screen width (8vw = 8% of the screen) but stays between 3rem and 6rem */
+        .hero { padding-block: clamp(3rem, 8vw, 6rem); }
+
+        /* Two columns: text on the left (1.3 parts), photo on the right (1 part).
+           "fr" = a fraction of the available space. */
+        .hero .wrap {
+            display: grid; grid-template-columns: 1.3fr 1fr;
+            gap: clamp(2rem, 5vw, 4rem); align-items: center;
+        }
+
+        /* Your name: big and bold. Scales from 2.6rem on phones to 4.5rem on desktop.
+           Negative letter-spacing tightens the letters slightly, which suits big headings. */
+        .hero h1 {
+            font-family: var(--font-head); font-weight: 800; color: #fff;
+            font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1.02; letter-spacing: -.02em;
+        }
+
+        /* "Junior game programmer" line in the accent cyan */
+        .hero .role {
+            margin-top: .5rem; color: var(--lightbar);
+            font-family: var(--font-head); font-weight: 500;
+            font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+        }
+
+        /* Intro paragraph: max-width: 60ch keeps lines about 60 characters
+           long ("ch" = width of one character), which is easiest to read */
+        .hero .intro { max-width: 60ch; margin-top: 1.25rem; color: #C9D1DB; }
+
+        /* Skill "chips": small rounded outlined labels in a wrapping row */
+        .skills { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin-top: 1.75rem; }
+        .skills li {
+            padding: .3rem .8rem; border: 2px solid var(--steel);
+            border-radius: 999px;   /* a huge radius makes fully rounded "pill" ends */
+            font-size: .95rem; color: var(--silver);
+        }
+
+        /* --- Photo, styled like the sticker logo --- */
+
+        /* position: relative lets us place the light bar (below) relative to this box */
+        .portrait { position: relative; justify-self: center; width: min(360px, 100%); }
+
+        .portrait img {
+            width: 100%;
+            aspect-ratio: 4 / 5;      /* portrait shape, whatever the original image size */
+            object-fit: cover;        /* fill that shape by cropping, never stretching */
+            border: 6px solid var(--silver);     /* silver inner frame */
+            outline: 4px solid var(--outline);   /* dark outer outline, like the logo */
+            border-radius: 28px;
+            box-shadow: 0 10px 0 var(--outline); /* solid "sticker" edge underneath */
+        }
+
+        /* The cyan light bar above the photo. ::after creates an extra
+           decorative element in CSS alone, so it needs no HTML. */
+        .portrait::after {
+            content: "";                      /* required for ::after to appear */
+            position: absolute; left: 22%; right: 22%; top: -16px; height: 8px;
+            border-radius: 999px; background: var(--lightbar);
+            box-shadow: 0 0 18px var(--lightbar);           /* soft glow */
+            animation: lightbar-on 1.2s ease-out .3s both;  /* plays ONCE on page load, after 0.3s */
+        }
+
+        /* The light bar animation: grows from the centre and fades in */
+        @keyframes lightbar-on {
+            from { transform: scaleX(0); opacity: 0; }
+            to   { transform: scaleX(1); opacity: 1; }
+        }
+
+        /* ==============================================================
+           6. PROJECT CARDS
+           Silver panels with a thick outline and solid edge, like the logo.
+           Clip on one side, details on the other.
+           ============================================================== */
+        .projects { padding-block: 2rem 5rem; }   /* 2rem above, 5rem below */
+
+        .projects h2 {
+            font-family: var(--font-head); font-weight: 700; color: #fff;
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 1.75rem;
+        }
+
+        /* Each card: a two-column grid (clip | text).
+           overflow: hidden crops the video to the card's rounded corners. */
+        .project {
+            display: grid; grid-template-columns: 1.1fr 1fr;
+            background: var(--silver); color: var(--midnight);
+            border: 3px solid var(--outline); border-radius: 18px;
+            box-shadow: 0 8px 0 var(--outline); overflow: hidden;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Every 2nd card moves its clip to the right, so cards alternate
+           sides. "order: 2" puts the clip after the text. */
+        .project:nth-of-type(even) .project-media { order: 2; }
+
+        /* Dark background shows behind the clip while it loads */
+        .project-media { background: var(--outline); }
+
+        /* Clip sits inside its half of the card like a screen. object-fit: contain
+           shows the WHOLE frame (never cropped); any leftover space shows the
+           dark background, like the black bars on a TV. */
+        .project-media video { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+
+        /* Text side of the card */
+        .project-body { padding: clamp(1.25rem, 3vw, 2rem); }
+        .project h3 { font-family: var(--font-head); font-weight: 800; font-size: 1.6rem; line-height: 1.15; }
+        .project .meta { margin-top: .25rem; color: #3C4A5E; font-size: 1rem; }   /* "Team project, ..." */
+
+        /* Tech tags (Unreal Engine, C++ ...): small outlined pills */
+        .tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin-top: .9rem; }
+        .tags li {
+            padding: .15rem .65rem; border: 2px solid var(--midnight);
+            border-radius: 999px; font-size: .85rem; font-weight: 700;
+        }
+
+        .project .summary { margin-top: 1rem; }   /* one-line summary */
+        .project .actions { margin-top: 1.25rem; }
+
+        /* On a silver card a silver button would blend in, so card
+           buttons are white instead (the main one stays cyan) */
+        .project .btn { background: #fff; }
+        .project .btn-primary { background: var(--lightbar); }
+
+        /* "What I built" panel: a full-width bar across the bottom of the card.
+           Because it's no longer inside the text column, opening it
+           doesn't stretch the clip next to it. */
+        .project-details {
+            grid-column: 1 / -1;     /* span every column = full card width */
+            order: 3;                /* always last, even on cards with the clip on the right */
+            background: #C9D0D8;     /* slightly darker silver so it reads as its own area */
+            border-top: 3px solid var(--outline);
+        }
+
+        /* The clickable bar. list-style: none hides the browser's own triangle,
+           because we draw our own below. */
+        .project-details summary {
+            display: flex; align-items: center; gap: .6rem;
+            padding: 1rem clamp(1.25rem, 3vw, 2rem);
+            cursor: pointer; list-style: none;
+            font-family: var(--font-head); font-weight: 700;
+        }
+        .project-details summary::-webkit-details-marker { display: none; }  /* Safari's triangle */
+        .project-details summary:hover { background: rgba(15, 27, 45, .06); }
+
+        /* Our own arrow: points right when closed, turns to point down when open */
+        .project-details summary::before {
+            content: "▸";
+            transition: transform .15s;
+        }
+        .project-details[open] summary::before { transform: rotate(90deg); }
+
+        /* The bullets: two columns when there's room (each at least 22rem wide),
+           automatically one column on phones */
+        .project-details ul {
+            columns: 2 22rem; column-gap: 2.5rem;
+            padding: 0 clamp(1.25rem, 3vw, 2rem) 1.5rem calc(clamp(1.25rem, 3vw, 2rem) + 1.2rem);
+            font-size: 1rem;
+        }
+        /* break-inside: avoid stops one bullet being split across two columns */
+        .project-details li { break-inside: avoid; margin-bottom: .6rem; }
+
+        /* ==============================================================
+           7. FOOTER
+           ============================================================== */
+        .site-footer {
+            background: var(--panel); border-top: 3px solid var(--outline);
+            padding-block: 2rem; color: var(--steel); font-size: .95rem;
+        }
+
+        /* Copyright on the left, links on the right (wraps on small screens) */
+        .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+        .site-footer ul { display: flex; gap: 1.25rem; list-style: none; padding: 0; }
+        .site-footer a { color: var(--silver); }
+
+        /* ==============================================================
+           8. RESPONSIVE (tablets and phones)
+           @media rules only apply when the screen matches the condition.
+           ============================================================== */
+
+        /* Screens 800px wide or narrower: stack everything into one column */
+        @media (max-width: 800px) {
+            .hero .wrap { grid-template-columns: 1fr; }                           /* one column */
+            .portrait { order: -1; width: min(260px, 80%); margin-top: 1rem; }    /* photo moves to the top, smaller */
+            .project { grid-template-columns: 1fr; }                              /* clip above text */
+            .project:nth-of-type(even) .project-media { order: 0; }               /* undo the alternating sides */
+        }
+
+        /* Screens 560px or narrower (phones): one compact row, logo + menu.
+           The name is hidden VISUALLY only. Screen readers still read it,
+           so the logo link keeps its name. (Your name is big in the hero
+           right below anyway.) */
+        @media (max-width: 560px) {
+            .brand-name {
+                position: absolute; width: 1px; height: 1px;
+                overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+            }
+            .brand img { width: 44px; }
+            .site-nav a { padding: .4rem .55rem; }
+        }
+
+        /* ==============================================================
+           9. REDUCED MOTION
+           Some people turn off animations in their device settings
+           (for example because motion makes them feel sick).
+           This switches off every animation and transition for them.
+           ============================================================== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hidden until a keyboard user presses Tab (see .skip-link in the CSS) -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="site-header">
+        <div class="wrap">
+            <!-- Logo + name, links to the About page.
+                 alt="" because the name is already written next to the
+                 logo, so screen readers don't need to hear it twice. -->
+            <a class="brand" href="index.html">
+                <img src="images/ModernLogo1(NO BG).png" alt="">
+                <span class="brand-name">Joshua Dos Santos</span>
+            </a>
+
+            <!-- Main menu. aria-current="page" marks the page you're on. -->
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html" aria-current="page">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="demoreel.html">Demo reel</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- =================== END HEADER =================== -->
+
+    <!-- id="main" is where the "Skip to content" link jumps to -->
+    <main id="main">
+
+        <!-- ===================== HERO ===================== -->
+        <section class="hero">
+            <div class="wrap">
+
+                <!-- Left column: name, role, intro, buttons, skills -->
+                <div>
+                    <h1>Joshua Dos Santos</h1>
+                    <p class="role">Junior game programmer</p>
+                    <p class="intro">I build player-focused gameplay in C++ and C#: movement and cameras, character abilities, enemy AI, and the core systems that tie them together. I graduated from Toronto Film School's Video Game Design and Development program with a 4.0 GPA, and I'm looking for my first role as a game developer.</p>
+
+                    <!-- Buttons. "#projects" scrolls down to the projects section on this page.
+                         target="_blank" opens GitHub in a new tab; rel="noopener" is a
+                         security setting that should always go with it. -->
+                    <div class="actions">
+                        <a class="btn btn-primary" href="#projects">See my projects</a>
+                        <a class="btn" href="mailto:joshuaddossantos@gmail.com">Email me</a>
+                        <a class="btn" href="https://github.com/Jddossantos" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+
+                    <!-- Skill chips. aria-label names the list for screen readers. -->
+                    <ul class="skills" aria-label="Tools and languages">
+                        <li>Unreal Engine</li>
+                        <li>Unity</li>
+                        <li>C++</li>
+                        <li>C#</li>
+                        <li>Blueprints</li>
+                        <li>Gameplay Ability System</li>
+                        <li>Git</li>
+                    </ul>
+                </div>
+
+                <!-- Right column: photo (the light bar is added by CSS, see .portrait::after) -->
+                <div class="portrait">
+                    <img src="images/MyImage.png" alt="Joshua Dos Santos, smiling, in a suit and tie">
+                </div>
+
+            </div>
+        </section>
+        <!-- =================== END HERO =================== -->
+
+        <!-- =================== PROJECTS ===================
+             id="projects" is the target of the "See my projects" button.
+             Each <article class="project"> is one card. To add a project,
+             copy a whole <article> block and change its content. -->
+        <section class="projects" id="projects">
+            <div class="wrap">
+                <h2>Selected projects</h2>
+
+                <!-- ---------- Project card: Alice in Public Domain ---------- -->
+                <article class="project">
+
+                    <!-- Clip. muted + playsinline are required for clips to play
+                         without the visitor pressing play, especially on phones.
+                         preload="none" = don't download the clip until it plays.
+                         poster = still image shown until then.
+                         (%20 = a space in a file name, written safely for a URL) -->
+                    <div class="project-media">
+                        <video muted loop playsinline preload="none"
+                               poster="images/Screenshot%202025-01-23%20183717.png"
+                               aria-label="Gameplay clip from Alice in Public Domain">
+                            <source src="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/AliceInPublicDomain.mp4" type="video/mp4">
+                        </video>
+                    </div>
+
+                    <!-- Text side: title, type of project, tags, summary, buttons, details -->
+                    <div class="project-body">
+                        <h3>Alice in Public Domain</h3>
+                        <p class="meta">Team project, third-person action RPG</p>
+                        <ul class="tags" aria-label="Built with">
+                            <li>Unreal Engine</li><li>C++</li><li>Blueprints</li><li>Gameplay Ability System</li>
+                        </ul>
+                        <p class="summary">On this team project I focused on the player: movement, the third-person camera, and abilities built on Unreal's Gameplay Ability System, including Alice's signature shrink ability.</p>
+                        <div class="actions">
+                            <a class="btn btn-primary" href="https://aliceinpublicdomain.itch.io/alice-in-public-domain" target="_blank" rel="noopener">Play on itch.io</a>
+                            <a class="btn" href="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/Release.1.03.zip">Download for Windows (ZIP)</a>
+                        </div>
+                    </div>
+
+                    <!-- "What I built" panel: its own full-width row across the bottom of the card.
+                         Closed by default; opens when the bar is clicked. -->
+                    <details class="project-details">
+                        <summary>What I built</summary>
+                        <ul>
+                            <li>Built player movement and camera controls, clamping the camera so it couldn't clip through the world.</li>
+                            <li>Designed and built abilities for several playable characters with the Gameplay Ability System, giving each one its own play style.</li>
+                            <li>Helped build pickup abilities on the project's new attribute system.</li>
+                            <li>Helped set up player input with Unreal's Enhanced Input system.</li>
+                            <li>Tracked down a major camera clipping problem: the camera was offset from its spring arm, so I corrected the offset.</li>
+                            <li>Built the timeline that drives Alice's shrink ability, so she changes smoothly between big and small.</li>
+                            <li>Helped design the base player character that every new character inherits from, focusing on controls and game feel.</li>
+                            <li>Fixed bugs in player mechanics and the gameplay loop, including clipping and control issues.</li>
+                        </ul>
+                    </details>
+                </article>
+                <!-- ---------- End card: Alice in Public Domain ---------- -->
+
+                <!-- ---------- Project card: Traveler in the Stars ----------
+                     Same structure as the card above. Because it's the 2nd card,
+                     CSS puts its clip on the right (see .project:nth-of-type(even)). -->
+                <article class="project">
+                    <div class="project-media">
+                        <video muted loop playsinline preload="none"
+                               poster="images/Screenshot%202024-12-21%20001431.png"
+                               aria-label="Gameplay clip from Traveler in the Stars">
+                            <source src="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/TravelerInTheStarsEdit.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-body">
+                        <h3>Traveler in the Stars</h3>
+                        <p class="meta">2D pixel-art endless runner for Android</p>
+                        <ul class="tags" aria-label="Built with">
+                            <li>Unity</li><li>C#</li><li>Android</li><li>Touch input</li>
+                        </ul>
+                        <p class="summary">I built the touch controls and shooting, enemy and boss AI, random asteroid spawning, and the game's UI and audio systems.</p>
+                        <div class="actions">
+                            <a class="btn btn-primary" href="https://github.com/Jddossantos/Jddossantos.github.io/releases/download/v0.1/Beta-Release.zip">Download for Android (ZIP)</a>
+                        </div>
+                    </div>
+
+                    <!-- "What I built" panel (same as the card above) -->
+                    <details class="project-details">
+                        <summary>What I built</summary>
+                        <ul>
+                            <li>Built touch-screen input: hold a finger on the screen to fly and fire.</li>
+                            <li>Built player movement and shooting, including the player's hitboxes and the spawn points that projectiles fire from.</li>
+                            <li>Designed and built enemy and boss AI that chase the player. A boss appears after a set time in each level, and the cycle restarts once it's defeated.</li>
+                            <li>Wrote an environment script that spawns asteroids at random positions, with a second random roll for each asteroid's speed.</li>
+                            <li>Built a UI manager that shows health, lives, time in the level and score.</li>
+                            <li>Created the main menu and game-over scenes, including a shop for ship skins and volume controls.</li>
+                            <li>Built an audio manager for sound effects and background music.</li>
+                        </ul>
+                    </details>
+                </article>
+                <!-- ---------- End card: Traveler in the Stars ---------- -->
+
+            </div>
+        </section>
+        <!-- ================= END PROJECTS ================= -->
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>&copy; 2026 Joshua Dos Santos</p>   <!-- &copy; = the © symbol -->
+            <ul>
+                <li><a href="mailto:joshuaddossantos@gmail.com">Email</a></li>
+                <li><a href="https://github.com/Jddossantos" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+        </div>
+    </footer>
+    <!-- =================== END FOOTER =================== -->
+
+    <script>
+        // ==============================================================
+        // HOVER-TO-PLAY FOR PROJECT CLIPS
+        // Desktop: a card's clip plays while the mouse is over the card
+        //          (or a keyboard user has tabbed into it), and pauses
+        //          when they leave.
+        // Phones/tablets (no mouse to hover with), or visitors who turned
+        //          off animations: show normal play/pause controls instead,
+        //          so they choose when a clip plays.
+        // ==============================================================
+
+        // matchMedia checks the visitor's device and settings, like @media in CSS.
+        // .matches is true or false.
+        const canHover = window.matchMedia('(hover: hover)').matches;                  // has a mouse or trackpad?
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; // turned off animations?
+
+        // Do the following for every project card on the page
+        document.querySelectorAll('.project').forEach((card) => {
+            const video = card.querySelector('video');   // this card's clip
+
+            // Touch screen or reduced motion: just show the video's own controls and stop here
+            if (!canHover || reduceMotion) {
+                video.controls = true;
+                return;
+            }
+
+            // play() returns a "promise" that can fail (for example if the clip
+            // can't load). .catch(() => {}) quietly ignores that, so a failed
+            // clip just stays on its poster image instead of causing an error.
+            const play = () => video.play().catch(() => {});
+            const pause = () => video.pause();
+
+            // Mouse enters/leaves the card
+            card.addEventListener('pointerenter', play);
+            card.addEventListener('pointerleave', pause);
+
+            // Keyboard: tabbing into the card (e.g. onto a button) plays, tabbing out pauses
+            card.addEventListener('focusin', play);
+            card.addEventListener('focusout', pause);
+        });
+    </script>
+</body>
+</html>
